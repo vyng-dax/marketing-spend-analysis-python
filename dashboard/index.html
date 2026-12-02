@@ -1,0 +1,879 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marketing spend analysis | VY NGUYEN</title>
+  <meta name="description" content="Anonymized KOL/KOC partnership quotes and Classic Fine Foods event budgets, in USD.">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+    :root {
+      --ink: #2c322e;
+      --muted: #545c56;
+      --sage: #9aaf96;
+      --sage-accent: #5a7556;
+      --sage-text: #31543a;
+      --sage-pale: #eef2ea;
+      --sage-soft: #e4ebe0;
+      --cream: #f7f5ef;
+      --line: #d5ddd0;
+      --white: #ffffff;
+      --footer: #56605a;
+      --shadow: 0 18px 55px rgba(44, 50, 46, .09);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 2px solid var(--sage-text); outline-offset: 3px; }
+    .skip-link {
+      position: absolute; left: 12px; top: -80px; z-index: 40;
+      padding: 10px 16px; border-radius: 999px;
+      background: var(--sage-text); color: var(--white); font-weight: 700;
+    }
+    .skip-link:focus { top: 12px; }
+    .site-header {
+      height: 78px;
+      padding: 0 max(5vw, 20px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(247, 245, 239, .92);
+      border-bottom: 1px solid rgba(213, 221, 208, .8);
+      backdrop-filter: blur(14px);
+    }
+    .brand {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -.03em;
+      white-space: nowrap;
+    }
+    .header-meta {
+      color: var(--muted);
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      text-align: right;
+    }
+    main { width: min(1120px, 100%); margin: 0 auto; padding: 36px max(5vw, 20px) 64px; }
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--sage-text);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .eyebrow-dot {
+      display: inline-block;
+      width: 7px; height: 7px;
+      margin-right: 7px;
+      border-radius: 50%;
+      background: var(--sage);
+      box-shadow: 0 0 0 4px #e4ebe0;
+    }
+    h1, h2 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 600;
+      letter-spacing: -.045em;
+      line-height: 1.15;
+    }
+    h1 { margin: 0 0 12px; font-size: clamp(1.85rem, 4.4vw, 2.7rem); }
+    h1 span { color: var(--sage-accent); }
+    .lede { max-width: 46rem; margin: 0 0 28px; color: var(--muted); }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      width: 100%;
+      padding: 5px;
+      margin: 0 0 24px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--white);
+    }
+    .tabs button {
+      flex: 1 1 140px;
+      min-height: 44px;
+      padding: 10px 16px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tabs button[aria-selected="true"] {
+      background: var(--sage-text);
+      color: var(--white);
+    }
+    .panel[hidden] { display: none; }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 28px;
+      margin: 0 0 22px;
+    }
+    .filter-group { min-width: 0; }
+    .filter-label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--sage-text);
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pills button {
+      min-height: 40px;
+      padding: 6px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--ink);
+      font: inherit;
+      font-size: .9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pills button[aria-pressed="true"] {
+      border-color: var(--sage-text);
+      background: var(--sage-pale);
+      color: var(--sage-text);
+    }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .kpi {
+      padding: 16px 16px 14px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--white);
+    }
+    .kpi span {
+      display: block;
+      color: var(--muted);
+      font-size: .66rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .kpi strong {
+      display: block;
+      margin: 6px 0 2px;
+      color: var(--sage-text);
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 600;
+      letter-spacing: -.03em;
+      line-height: 1.15;
+      word-break: break-word;
+    }
+    .kpi em {
+      display: block;
+      color: var(--muted);
+      font-style: normal;
+      font-size: .78rem;
+    }
+    .charts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .chart-card, .table-card {
+      min-width: 0;
+      padding: 18px 16px 12px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--white);
+      box-shadow: 0 8px 25px rgba(44, 50, 46, .035);
+    }
+    .chart-card.wide { grid-column: 1 / -1; }
+    .chart-card.tall .chart-svg { min-height: 300px; }
+    .chart-card h2, .table-card h2 {
+      margin: 0 0 4px;
+      font-size: 1.15rem;
+    }
+    .chart-note, .empty-note, .method {
+      margin: 0;
+      color: var(--muted);
+      font-size: .78rem;
+    }
+    .insight {
+      margin: 0 0 20px;
+      padding: 12px 16px;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--sage-accent);
+      border-radius: 12px;
+      background: var(--sage-pale);
+      color: var(--ink);
+      font-size: .95rem;
+      line-height: 1.45;
+    }
+    .toggle-rows {
+      min-height: 44px;
+      margin-top: 12px;
+      padding: 8px 16px;
+      border: 1px solid var(--sage);
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--sage-text);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .toggle-rows:hover, .toggle-rows:focus-visible { background: var(--sage-pale); }
+    .chart-svg { width: 100%; height: auto; overflow: visible; display: block; }
+    .chart-svg text { font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .table-wrap { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; min-width: 36rem; border-collapse: collapse; font-size: .88rem; }
+    table.events { min-width: 52rem; }
+    th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; white-space: nowrap; }
+    th {
+      color: var(--sage-text);
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    .site-footer {
+      padding: 20px max(5vw, 20px);
+      border-top: 1px solid var(--line);
+      color: var(--footer);
+      font-size: .9rem;
+    }
+    .site-footer .inner { width: min(1120px, 100%); margin: 0 auto; }
+    .site-footer p { margin: 0 0 6px; max-width: 54rem; }
+    .table-hint { display: none; margin: 0 0 8px; }
+    @media (max-width: 800px) {
+      .charts { grid-template-columns: 1fr; }
+      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .table-hint { display: block; }
+      .chart-card.tall .chart-svg { min-height: 240px; }
+    }
+    @media (max-width: 420px) {
+      .site-header { height: auto; min-height: 68px; padding: 10px 16px; }
+      h1 { font-size: 1.7rem; }
+      .kpi strong { font-size: 1.32rem; }
+      .hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="#">VY NGUYEN</a>
+    <p class="header-meta">Marketing spend analysis</p>
+  </header>
+
+  <main id="main">
+    <p class="eyebrow"><span class="eyebrow-dot"></span> Marketing and data analysis</p>
+    <h1>Where the marketing budget <span>actually went.</span></h1>
+    <p class="lede">An anonymized audit of 22 KOL/KOC partnership quotes for Brand V, and booth budgets for three Classic Fine Foods events in 2022. All figures are in USD.</p>
+
+    <div class="tabs" role="tablist" aria-label="Analysis sections">
+      <button type="button" role="tab" id="tab-kol" aria-controls="panel-kol" aria-selected="true">KOL/KOC spend</button>
+      <button type="button" role="tab" id="tab-events" aria-controls="panel-events" aria-selected="false">Events</button>
+    </div>
+
+    <section class="panel" id="panel-kol" role="tabpanel" aria-labelledby="tab-kol">
+      <p class="insight">All booked spend went to TikTok; rejected quotes averaged 2.4x the price of accepted ones.</p>
+      <div class="filters">
+        <div class="filter-group">
+          <span class="filter-label" id="lbl-status">Status</span>
+          <div class="pills" role="group" aria-labelledby="lbl-status" id="filter-status"></div>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label" id="lbl-platform">Platform</span>
+          <div class="pills" role="group" aria-labelledby="lbl-platform" id="filter-platform"></div>
+        </div>
+      </div>
+      <div class="kpis" id="kol-kpis"></div>
+      <div class="charts">
+        <article class="chart-card tall">
+          <h2>Booked spend vs rejected quotes</h2>
+          <p class="chart-note">Rejected quotes are declined bookings, not spent money. Headlines are rounded to the nearest $100.</p>
+          <div id="chart-booked-rejected"></div>
+        </article>
+        <article class="chart-card tall">
+          <h2>Booked spend by vendor</h2>
+          <p class="chart-note">Direct (not recorded) is KOL_01: one creator booked directly, vendor not recorded. That quote is an owner-provided fill, dated 8 November 2026.</p>
+          <div id="chart-vendor"></div>
+        </article>
+        <article class="chart-card wide">
+          <h2>Quote value by platform and status</h2>
+          <p class="chart-note">All 14 confirmed partnerships are on TikTok. Headlines are rounded to the nearest $100.</p>
+          <div id="chart-platform"></div>
+        </article>
+      </div>
+      <article class="table-card">
+        <h2>Partnerships</h2>
+        <p class="chart-note" style="margin-bottom:10px">Creator names are omitted. Quotes are shown in USD.</p>
+        <p class="chart-note table-hint">Scroll sideways to see status and quote.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Vendor</th>
+                <th>Platform</th>
+                <th class="hide-sm">Content</th>
+                <th>Status</th>
+                <th class="num">Quote</th>
+              </tr>
+            </thead>
+            <tbody id="kol-table"></tbody>
+          </table>
+        </div>
+        <button type="button" class="toggle-rows" id="kol-table-toggle">Show all 22</button>
+      </article>
+    </section>
+
+    <section class="panel" id="panel-events" role="tabpanel" aria-labelledby="tab-events" hidden>
+      <p class="insight">Event 3 delivered the lowest cost per B2C lead ($11.97) on the same spend as Event 2 ($39.90).</p>
+      <div class="filters">
+        <div class="filter-group">
+          <span class="filter-label" id="lbl-event">Event</span>
+          <div class="pills" role="group" aria-labelledby="lbl-event" id="filter-event"></div>
+        </div>
+      </div>
+      <div class="kpis" id="event-kpis"></div>
+      <div class="charts">
+        <article class="chart-card">
+          <h2>Budget vs actual spend</h2>
+          <p class="chart-note">USD rounded to the nearest dollar, matching the events page.</p>
+          <div id="chart-budget-actual"></div>
+        </article>
+        <article class="chart-card">
+          <h2>Amount under budget</h2>
+          <p class="chart-note">Percent under budget is computed from source VND.</p>
+          <div id="chart-variance"></div>
+        </article>
+        <article class="chart-card wide">
+          <h2>Cost per lead and per connection</h2>
+          <p class="chart-note">Each unit cost is actual spend divided by that event’s leads, or by the 3-event totals when All is selected.</p>
+          <div id="chart-unit-costs"></div>
+        </article>
+      </div>
+      <article class="table-card">
+        <h2>Event detail</h2>
+        <p class="chart-note table-hint">Scroll sideways to see budget, leads, and unit costs.</p>
+        <div class="table-wrap" style="margin-top:8px">
+          <table class="events">
+            <thead>
+              <tr>
+                <th>Event</th>
+                <th>Date</th>
+                <th class="num">Budget</th>
+                <th class="num">Actual</th>
+                <th class="num">Under</th>
+                <th class="num">B2C</th>
+                <th class="num">B2B</th>
+                <th class="num">Per B2C</th>
+                <th class="num">Per B2B</th>
+              </tr>
+            </thead>
+            <tbody id="event-table"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <p>USD figures use 23,400 VND = 1 USD. KOL headlines are rounded to the nearest $100. Event line items are rounded to the nearest dollar. Brand and creator names are anonymized.</p>
+      <p>Vy Nguyen · Marketing and data analysis</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script>
+    (function () {
+      const SAGE = "#9aaf96";
+      const SAGE_ACCENT = "#5a7556";
+      const SAGE_TEXT = "#31543a";
+      const MUTED = "#545c56";
+      const INK = "#2c322e";
+      const LINE = "#d5ddd0";
+      const RATE = 23400;
+
+      const state = { tab: "kol", status: "All", platform: "All", event: "All", showAllKol: false };
+      const shortEvent = {
+        E1: "Event 1\\nF&B Conference",
+        E2: "Event 2\\nPoppin' Corks",
+        E3: "Event 3\\nPerfect Mix"
+      };
+      const shortEventOneLine = {
+        E1: "F&B Conference",
+        E2: "Poppin' Corks",
+        E3: "Perfect Mix"
+      };
+
+      function money(value, decimals) {
+        const d = decimals == null ? 0 : decimals;
+        return "$" + Number(value).toLocaleString("en-US", {
+          minimumFractionDigits: d,
+          maximumFractionDigits: d
+        });
+      }
+      function pctLabel(value) {
+        return Math.abs(value - Math.round(value)) < 0.05
+          ? Math.round(value) + "%"
+          : value.toFixed(1) + "%";
+      }
+      function usdNearestDollar(vnd) { return Math.round(vnd / RATE); }
+      function usdNearestHundred(vnd) { return Math.round((vnd / RATE) / 100) * 100; }
+      function isUnfilteredKol() { return state.status === "All" && state.platform === "All"; }
+
+      function filteredPartnerships() {
+        return DATA.partnerships.filter(function (row) {
+          if (state.status !== "All" && row.status !== state.status) return false;
+          if (state.platform !== "All" && row.platform !== state.platform) return false;
+          return true;
+        });
+      }
+      function filteredEvents() {
+        if (state.event === "All") return DATA.events.slice();
+        return DATA.events.filter(function (row) { return row.event_id === state.event; });
+      }
+
+      function pills(container, options, current, onPick) {
+        container.innerHTML = "";
+        options.forEach(function (opt) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.textContent = opt.label;
+          btn.setAttribute("aria-pressed", opt.value === current ? "true" : "false");
+          btn.addEventListener("click", function () { onPick(opt.value); });
+          container.appendChild(btn);
+        });
+      }
+
+      function kpiCard(label, value, note) {
+        return '<article class="kpi"><span>' + label + "</span><strong>" + value + "</strong><em>" + note + "</em></article>";
+      }
+
+      function svgEl(tag, attrs) {
+        const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+        Object.keys(attrs || {}).forEach(function (k) { node.setAttribute(k, attrs[k]); });
+        return node;
+      }
+      function clearChart(el) { el.innerHTML = ""; }
+
+      function yTicks(max, count) {
+        const raw = max / count;
+        const pow = Math.pow(10, Math.floor(Math.log10(raw || 1)));
+        const nice = Math.ceil(raw / pow) * pow;
+        const ticks = [];
+        for (let i = 0; i <= count; i++) ticks.push(nice * i);
+        return ticks;
+      }
+
+      function barChart(container, opts) {
+        clearChart(container);
+        const labels = opts.labels;
+        const series = opts.series; /* [{name, values, color}] */
+        const grouped = series.length > 1;
+        const allVals = series.reduce(function (acc, s) { return acc.concat(s.values); }, []);
+        const maxVal = Math.max.apply(null, allVals.concat([1]));
+        const ticks = yTicks(maxVal * 1.18, 4);
+        const max = ticks[ticks.length - 1] || 1;
+        const font = opts.tall ? 22 : 13;
+        const W = opts.tall ? 720 : 640;
+        const H = opts.tall ? 400 : 320;
+        const pad = opts.tall
+          ? { t: 36, r: 18, b: 72, l: 66 }
+          : { t: 32, r: 16, b: 64, l: 60 };
+        const innerW = W - pad.l - pad.r, innerH = H - pad.t - pad.b;
+        const svg = svgEl("svg", { class: "chart-svg", viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": opts.title || "Chart" });
+
+        ticks.forEach(function (t) {
+          const y = pad.t + innerH - (t / max) * innerH;
+          const line = svgEl("line", { x1: pad.l, x2: W - pad.r, y1: y, y2: y, stroke: LINE, "stroke-width": 1 });
+          svg.appendChild(line);
+          const tx = svgEl("text", { x: pad.l - 8, y: y + 4, "text-anchor": "end", fill: MUTED, "font-size": font });
+          tx.textContent = opts.yFormat ? opts.yFormat(t) : money(t);
+          svg.appendChild(tx);
+        });
+
+        const n = labels.length;
+        const slot = innerW / n;
+        const barW = grouped ? slot * 0.32 : slot * 0.46;
+        const groupW = barW * series.length + (grouped ? 6 * (series.length - 1) : 0);
+
+        labels.forEach(function (label, i) {
+          const groupX = pad.l + slot * i + (slot - groupW) / 2;
+          series.forEach(function (s, si) {
+            const v = s.values[i] || 0;
+            const h = (v / max) * innerH;
+            const x = groupX + si * (barW + (grouped ? 6 : 0));
+            const y = pad.t + innerH - h;
+            const rect = svgEl("rect", { x: x, y: y, width: barW, height: Math.max(h, 0), fill: s.color, rx: 3 });
+            svg.appendChild(rect);
+            if (v !== 0) {
+              const lab = svgEl("text", {
+                x: x + barW / 2, y: y - 7, "text-anchor": "middle",
+                fill: SAGE_TEXT, "font-size": font, "font-weight": 700
+              });
+              lab.textContent = opts.vFormat ? opts.vFormat(v) : money(v);
+              svg.appendChild(lab);
+            }
+          });
+          String(label).split("\\n").forEach(function (line, li, arr) {
+            const tx = svgEl("text", {
+              x: pad.l + slot * i + slot / 2,
+              y: pad.t + innerH + 16 + li * 14,
+              "text-anchor": "middle",
+              fill: INK,
+              "font-size": font
+            });
+            tx.textContent = line;
+            svg.appendChild(tx);
+          });
+        });
+
+        if (grouped) {
+          let lx = pad.l;
+          series.forEach(function (s) {
+            svg.appendChild(svgEl("rect", { x: lx, y: 6, width: 10, height: 10, rx: 2, fill: s.color }));
+            const tx = svgEl("text", { x: lx + 16, y: 16, fill: MUTED, "font-size": font });
+            tx.textContent = s.name;
+            svg.appendChild(tx);
+            lx += 11 + s.name.length * 6.2 + 16;
+          });
+        }
+        container.appendChild(svg);
+      }
+
+      function splitVendorLabel(label) {
+        if (label === "Direct (not recorded)") return ["Direct", "(not recorded)"];
+        return [label];
+      }
+
+      function hbarChart(container, opts) {
+        clearChart(container);
+        const labels = opts.labels, values = opts.values, notes = opts.notes || [];
+        const maxVal = Math.max.apply(null, values.concat([1]));
+        const font = 16;
+        const W = 400, H = Math.max(280, 80 + labels.length * 72);
+        const pad = { t: 12, r: 70, b: 28, l: 155 };
+        const innerW = W - pad.l - pad.r, innerH = H - pad.t - pad.b;
+        const svg = svgEl("svg", { class: "chart-svg", viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": opts.title || "Chart" });
+        const slot = innerH / labels.length;
+        const barH = 28;
+        labels.forEach(function (label, i) {
+          const v = values[i];
+          const y = pad.t + slot * i + (slot - barH) / 2;
+          const w = (v / (maxVal * 1.08)) * innerW;
+          const lines = splitVendorLabel(label);
+          const name = svgEl("text", { x: pad.l - 10, y: y + (lines.length === 1 ? 19 : 8), "text-anchor": "end", fill: INK, "font-size": font });
+          if (lines.length === 1) {
+            name.textContent = lines[0];
+          } else {
+            lines.forEach(function (line, li) {
+              const ts = svgEl("tspan", { x: pad.l - 10, dy: li === 0 ? 0 : 16 });
+              ts.textContent = line;
+              name.appendChild(ts);
+            });
+          }
+          svg.appendChild(name);
+          svg.appendChild(svgEl("rect", { x: pad.l, y: y, width: Math.max(w, 0), height: barH, fill: SAGE_ACCENT, rx: 3 }));
+          const lab = svgEl("text", { x: pad.l + w + 8, y: y + 19, fill: SAGE_TEXT, "font-size": font, "font-weight": 700 });
+          lab.textContent = notes[i] || money(v);
+          svg.appendChild(lab);
+        });
+        container.appendChild(svg);
+      }
+
+      function renderKolFilters() {
+        pills(document.getElementById("filter-status"), [
+          { value: "All", label: "All" },
+          { value: "Confirmed", label: "Confirmed" },
+          { value: "Reject", label: "Reject" }
+        ], state.status, function (v) { state.status = v; state.showAllKol = false; renderKol(); });
+        pills(document.getElementById("filter-platform"), [
+          { value: "All", label: "All" },
+          { value: "Tiktok", label: "TikTok" },
+          { value: "Facebook", label: "Facebook" }
+        ], state.platform, function (v) { state.platform = v; state.showAllKol = false; renderKol(); });
+      }
+
+      function renderKol() {
+        renderKolFilters();
+        const rows = filteredPartnerships();
+        const confirmed = rows.filter(function (r) { return r.status === "Confirmed"; });
+        const rejected = rows.filter(function (r) { return r.status !== "Confirmed"; });
+        const bookedVnd = confirmed.reduce(function (s, r) { return s + r.quote_vnd; }, 0);
+        const rejectedVnd = rejected.reduce(function (s, r) { return s + r.quote_vnd; }, 0);
+        let bookedUsd, rejectedUsd, bookedNote, rejectedNote;
+        if (isUnfilteredKol()) {
+          bookedUsd = DATA.kol_headlines.booked;
+          rejectedUsd = DATA.kol_headlines.rejected;
+          bookedNote = "14 of 14 confirmed quotes";
+          rejectedNote = "8 of 8 declined rows";
+        } else {
+          bookedUsd = usdNearestHundred(bookedVnd);
+          rejectedUsd = usdNearestHundred(rejectedVnd);
+          bookedNote = confirmed.length + " confirmed " + (confirmed.length === 1 ? "quote" : "quotes");
+          rejectedNote = rejected.length + " declined " + (rejected.length === 1 ? "row" : "rows");
+        }
+        let avgLabel = "Average quote";
+        let avgValue = "$0";
+        let avgNote = "Nothing to average";
+        if (confirmed.length) {
+          avgLabel = "Average confirmed quote";
+          avgValue = money((bookedVnd / RATE) / confirmed.length, 2);
+          avgNote = "Mean of " + confirmed.length + " confirmed quotes";
+        } else if (rejected.length) {
+          avgLabel = "Average rejected quote";
+          avgValue = money((rejectedVnd / RATE) / rejected.length, 2);
+          avgNote = "Mean of " + rejected.length + " declined quotes";
+        }
+
+        const kpis = document.getElementById("kol-kpis");
+        if (!rows.length) {
+          kpis.innerHTML =
+            kpiCard("Partnerships", "0", "No partnerships match these filters") +
+            kpiCard("Booked spend", "$0", "No confirmed quotes in this view") +
+            kpiCard("Rejected quote value", "$0", "No declined rows in this view") +
+            kpiCard("Average quote", "$0", "Nothing to average");
+        } else {
+          kpis.innerHTML =
+            kpiCard("Partnerships", String(rows.length), confirmed.length + " confirmed, " + rejected.length + " declined") +
+            kpiCard("Booked spend", money(bookedUsd), bookedNote) +
+            kpiCard("Rejected quote value", money(rejectedUsd), rejectedNote) +
+            kpiCard(avgLabel, avgValue, avgNote);
+        }
+
+        barChart(document.getElementById("chart-booked-rejected"), {
+          title: "Booked spend vs rejected quote value",
+          tall: true,
+          labels: ["Booked spend", "Rejected quotes"],
+          series: [{ name: "USD", values: [bookedUsd, rejectedUsd], color: SAGE_ACCENT }]
+        });
+
+        const byVendor = {};
+        confirmed.forEach(function (r) {
+          if (!byVendor[r.vendor]) byVendor[r.vendor] = 0;
+          byVendor[r.vendor] += r.quote_vnd;
+        });
+        const vendorKeys = Object.keys(byVendor).sort(function (a, b) { return byVendor[b] - byVendor[a]; });
+        const vendorTotal = vendorKeys.reduce(function (s, k) { return s + byVendor[k]; }, 0);
+        if (!vendorKeys.length) {
+          document.getElementById("chart-vendor").innerHTML = '<p class="empty-note">No confirmed spend in this view.</p>';
+        } else {
+          hbarChart(document.getElementById("chart-vendor"), {
+            title: "Booked spend by vendor",
+            labels: vendorKeys,
+            values: vendorKeys.map(function (k) { return k === "Direct (not recorded)" && isUnfilteredKol() ? 2137 : usdNearestDollar(byVendor[k]); }),
+            notes: vendorKeys.map(function (k) {
+              const usd = (k === "Direct (not recorded)" && isUnfilteredKol()) ? 2137 : usdNearestDollar(byVendor[k]);
+              return money(usd);
+            })
+          });
+        }
+
+        const platforms = ["Tiktok", "Facebook"];
+        const confVals = platforms.map(function (p) {
+          const vnd = confirmed.filter(function (r) { return r.platform === p; }).reduce(function (s, r) { return s + r.quote_vnd; }, 0);
+          return usdNearestHundred(vnd);
+        });
+        const rejVals = platforms.map(function (p) {
+          const vnd = rejected.filter(function (r) { return r.platform === p; }).reduce(function (s, r) { return s + r.quote_vnd; }, 0);
+          return usdNearestHundred(vnd);
+        });
+        barChart(document.getElementById("chart-platform"), {
+          title: "Quote value by platform and status",
+          labels: ["TikTok", "Facebook"],
+          series: [
+            { name: "Booked (Confirmed)", values: confVals, color: SAGE_ACCENT },
+            { name: "Rejected quote value", values: rejVals, color: SAGE }
+          ]
+        });
+
+        const tbody = document.getElementById("kol-table");
+        const toggle = document.getElementById("kol-table-toggle");
+        tbody.innerHTML = "";
+        const sorted = rows.slice().sort(function (a, b) { return a.kol_id.localeCompare(b.kol_id); });
+        if (!sorted.length) {
+          tbody.innerHTML = '<tr><td colspan="6">No partnerships match these filters.</td></tr>';
+          toggle.hidden = true;
+        } else {
+          const visible = state.showAllKol ? sorted : sorted.slice(0, 8);
+          visible.forEach(function (r) {
+            const tr = document.createElement("tr");
+            tr.innerHTML =
+              "<td>" + r.kol_id + "</td>" +
+              "<td>" + r.vendor + "</td>" +
+              "<td>" + r.platform + "</td>" +
+              '<td class="hide-sm">' + r.content_type + "</td>" +
+              "<td>" + r.status + "</td>" +
+              '<td class="num">' + money(usdNearestDollar(r.quote_vnd)) + "</td>";
+            tbody.appendChild(tr);
+          });
+          if (sorted.length > 8) {
+            toggle.hidden = false;
+            toggle.textContent = state.showAllKol ? "Show first 8" : "Show all " + sorted.length;
+          } else {
+            toggle.hidden = true;
+          }
+        }
+      }
+
+      function renderEventFilters() {
+        const options = [{ value: "All", label: "All events" }].concat(
+          DATA.events.map(function (e) {
+            return { value: e.event_id, label: e.event_id + " · " + shortEventOneLine[e.event_id] };
+          })
+        );
+        pills(document.getElementById("filter-event"), options, state.event, function (v) { state.event = v; renderEvents(); });
+      }
+
+      function renderEvents() {
+        renderEventFilters();
+        const rows = filteredEvents();
+        const budget = rows.reduce(function (s, r) { return s + r.budget_usd; }, 0);
+        const actual = rows.reduce(function (s, r) { return s + r.actual_usd; }, 0);
+        const b2c = rows.reduce(function (s, r) { return s + r.b2c_leads; }, 0);
+        const b2b = rows.reduce(function (s, r) { return s + r.b2b_connections; }, 0);
+        const under = budget - actual;
+        const perB2c = b2c ? actual / b2c : 0;
+        const perB2b = b2b ? actual / b2b : 0;
+        const leadNote = state.event === "All" ? "3-event total" : shortEventOneLine[state.event];
+
+        const underPct = state.event === "All"
+          ? (budget ? under / budget * 100 : 0)
+          : rows[0].variance_pct_vnd;
+        document.getElementById("event-kpis").innerHTML =
+          kpiCard("Budget", money(budget), state.event === "All" ? "Sum of published line items" : "Published budget") +
+          kpiCard("Actual spend", money(actual), state.event === "All" ? "Sum of published line items" : "Published actual") +
+          kpiCard("Under budget", money(under), state.event === "All" ? "Sum of line-item variances" : "Published budget minus actual") +
+          kpiCard("Percent under budget", pctLabel(underPct), state.event === "All" ? money(under) + " / " + money(budget) : "From source VND") +
+          kpiCard("B2C leads", String(b2c), leadNote) +
+          kpiCard("B2B connections", String(b2b), leadNote) +
+          kpiCard("Cost per B2C lead", money(perB2c, 2), money(actual) + " / " + b2c) +
+          kpiCard("Cost per B2B connection", money(perB2b, 2), money(actual) + " / " + b2b);
+
+        const labels = rows.map(function (r) { return shortEvent[r.event_id]; });
+        barChart(document.getElementById("chart-budget-actual"), {
+          title: "Budget vs actual spend",
+          labels: labels,
+          series: [
+            { name: "Budget", values: rows.map(function (r) { return r.budget_usd; }), color: SAGE },
+            { name: "Actual spend", values: rows.map(function (r) { return r.actual_usd; }), color: SAGE_ACCENT }
+          ]
+        });
+        barChart(document.getElementById("chart-variance"), {
+          title: "Amount under budget",
+          labels: labels,
+          series: [{
+            name: "Under budget",
+            values: rows.map(function (r) { return r.variance_usd; }),
+            color: SAGE_ACCENT
+          }],
+          vFormat: function (v, i) { return money(v); }
+        });
+        /* Add percent labels by redraw? keep dollar labels; table has percents. */
+        barChart(document.getElementById("chart-unit-costs"), {
+          title: "Cost per lead and per connection",
+          labels: state.event === "All" ? labels : [shortEvent[rows[0].event_id]],
+          series: [
+            {
+              name: "Cost per B2C lead",
+              values: rows.map(function (r) { return r.cost_per_b2c_lead; }),
+              color: SAGE_ACCENT
+            },
+            {
+              name: "Cost per B2B connection",
+              values: rows.map(function (r) { return r.cost_per_b2b_connection; }),
+              color: SAGE
+            }
+          ],
+          yFormat: function (v) { return money(v, 0); },
+          vFormat: function (v) { return money(v, 2); }
+        });
+
+        const tbody = document.getElementById("event-table");
+        tbody.innerHTML = "";
+        rows.forEach(function (r) {
+          const tr = document.createElement("tr");
+          tr.innerHTML =
+            "<td>" + r.event_name + "</td>" +
+            "<td>" + r.event_date + "</td>" +
+            '<td class="num">' + money(r.budget_usd) + "</td>" +
+            '<td class="num">' + money(r.actual_usd) + "</td>" +
+            '<td class="num">' + money(r.variance_usd) + "</td>" +
+            '<td class="num">' + r.b2c_leads + "</td>" +
+            '<td class="num">' + r.b2b_connections + "</td>" +
+            '<td class="num">' + money(r.cost_per_b2c_lead, 2) + "</td>" +
+            '<td class="num">' + money(r.cost_per_b2b_connection, 2) + "</td>";
+          tbody.appendChild(tr);
+        });
+        if (state.event === "All") {
+          const tr = document.createElement("tr");
+          tr.innerHTML =
+            "<th scope='row'>Total</th><td></td>" +
+            '<td class="num">' + money(budget) + "</td>" +
+            '<td class="num">' + money(actual) + "</td>" +
+            '<td class="num">' + money(under) + "</td>" +
+            '<td class="num">' + b2c + "</td>" +
+            '<td class="num">' + b2b + "</td>" +
+            '<td class="num">' + money(perB2c, 2) + "</td>" +
+            '<td class="num">' + money(perB2b, 2) + "</td>";
+          tbody.appendChild(tr);
+        }
+      }
+
+      function showTab(tab) {
+        state.tab = tab;
+        const isKol = tab === "kol";
+        document.getElementById("tab-kol").setAttribute("aria-selected", isKol ? "true" : "false");
+        document.getElementById("tab-events").setAttribute("aria-selected", isKol ? "false" : "true");
+        document.getElementById("panel-kol").hidden = !isKol;
+        document.getElementById("panel-events").hidden = isKol;
+        const url = new URL(window.location.href);
+        url.searchParams.set("tab", tab);
+        history.replaceState(null, "", url);
+      }
+
+      document.getElementById("tab-kol").addEventListener("click", function () { showTab("kol"); });
+      document.getElementById("tab-events").addEventListener("click", function () { showTab("events"); });
+
+      if (!window.DATA) {
+        document.getElementById("main").insertAdjacentHTML("afterbegin", "<p>Dashboard data failed to load.</p>");
+        return;
+      }
+      document.getElementById("kol-table-toggle").addEventListener("click", function () {
+        state.showAllKol = !state.showAllKol;
+        renderKol();
+      });
+      renderKol();
+      renderEvents();
+      const start = new URLSearchParams(window.location.search).get("tab");
+      showTab(start === "events" ? "events" : "kol");
+    })();
+  </script>
+</body>
+</html>
