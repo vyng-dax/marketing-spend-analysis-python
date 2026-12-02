@@ -1,0 +1,23 @@
+kol_id,vendor,platform,content_type,quote_vnd,followers_raw,followers_parsed,followers_source,quote_source,content_type_source,status
+KOL_01,Direct (not recorded),Tiktok,video,50000000,4000,4000,owner_provided_2026-11-08,owner_provided_2026-11-08,original,Confirmed
+KOL_02,Agency A,Tiktok,video,15000000,427.8K,427800,original,original,original,Confirmed
+KOL_03,Agency A,Tiktok,video,14000000,161.4K,161400,original,original,original,Confirmed
+KOL_04,Agency A,Tiktok,video,2500000,126.6K,126600,original,original,original,Confirmed
+KOL_05,Agency A,Facebook,video,75000000,4000,4000,owner_provided_2026-11-08,original,owner_provided_2026-11-08,Reject
+KOL_06,Agency A,Facebook,video,45000000,4000,4000,owner_provided_2026-11-08,original,owner_provided_2026-11-08,Reject
+KOL_07,Agency A,Facebook,video,3000000,4000,4000,owner_provided_2026-11-08,owner_provided_2026-11-08,owner_provided_2026-11-08,Reject
+KOL_08,Agency A,Facebook,video,35000000,4000,4000,owner_provided_2026-11-08,original,owner_provided_2026-11-08,Reject
+KOL_09,Agency A,Tiktok,video,3000000,4000,4000,owner_provided_2026-11-08,owner_provided_2026-11-08,owner_provided_2026-11-08,Reject
+KOL_10,Agency A,Tiktok,video,3000000,4000,4000,owner_provided_2026-11-08,owner_provided_2026-11-08,owner_provided_2026-11-08,Reject
+KOL_11,Agency A,Tiktok,video,20000000,4000,4000,owner_provided_2026-11-08,original,owner_provided_2026-11-08,Reject
+KOL_12,Agency A,Tiktok,video,7500000,4000,4000,owner_provided_2026-11-08,original,owner_provided_2026-11-08,Reject
+KOL_13,Freelance,Tiktok,video,12000000,4000,4000,owner_provided_2026-11-08,original,original,Confirmed
+KOL_14,Freelance,Tiktok,video,12000000,4000,4000,owner_provided_2026-11-08,original,original,Confirmed
+KOL_15,Agency B,Tiktok,video,4100000,4000,4000,owner_provided_2026-11-08,original,original,Confirmed
+KOL_16,Agency B,Tiktok,video,4100000,4000,4000,owner_provided_2026-11-08,original,original,Confirmed
+KOL_17,Agency B,Tiktok,video,4100000,4000,4000,owner_provided_2026-11-08,original,original,Confirmed
+KOL_18,Agency B,Tiktok,video,4100000,4000,4000,owner_provided_2026-11-08,original,original,Confirmed
+KOL_19,Agency B,Tiktok,video,4100000,4000,4000,owner_provided_2026-11-08,original,original,Confirmed
+KOL_20,Agency B,Tiktok,video,4100000,4000,4000,owner_provided_2026-11-08,original,original,Confirmed
+KOL_21,Agency B,Tiktok,video,4100000,4000,4000,owner_provided_2026-11-08,original,original,Confirmed
+KOL_22,Agency B,Tiktok,video,4100000,4000,4000,owner_provided_2026-11-08,original,original,Confirmed
