@@ -1,0 +1,23 @@
+kol_id,vendor,platform,content_type,status,quote_vnd,quote_usd,quote_usd_exact,followers_raw,followers_parsed,followers_source,quote_source,content_type_source,followers_original,usd_per_1000_followers
+KOL_01,Direct (not recorded),Tiktok,video,Confirmed,50000000,2137,2136.7521367521367,4000,4000,owner_provided_2026-11-08,owner_provided_2026-11-08,original,False,
+KOL_02,Agency A,Tiktok,video,Confirmed,15000000,641,641.025641025641,427.8K,427800,original,original,original,True,1.4984236583114563
+KOL_03,Agency A,Tiktok,video,Confirmed,14000000,598,598.2905982905983,161.4K,161400,original,original,original,True,3.7068810303011044
+KOL_04,Agency A,Tiktok,video,Confirmed,2500000,107,106.83760683760684,126.6K,126600,original,original,original,True,0.843898948164351
+KOL_05,Agency A,Facebook,video,Reject,75000000,3205,3205.128205128205,4000,4000,owner_provided_2026-11-08,original,owner_provided_2026-11-08,False,
+KOL_06,Agency A,Facebook,video,Reject,45000000,1923,1923.076923076923,4000,4000,owner_provided_2026-11-08,original,owner_provided_2026-11-08,False,
+KOL_07,Agency A,Facebook,video,Reject,3000000,128,128.2051282051282,4000,4000,owner_provided_2026-11-08,owner_provided_2026-11-08,owner_provided_2026-11-08,False,
+KOL_08,Agency A,Facebook,video,Reject,35000000,1496,1495.7264957264956,4000,4000,owner_provided_2026-11-08,original,owner_provided_2026-11-08,False,
+KOL_09,Agency A,Tiktok,video,Reject,3000000,128,128.2051282051282,4000,4000,owner_provided_2026-11-08,owner_provided_2026-11-08,owner_provided_2026-11-08,False,
+KOL_10,Agency A,Tiktok,video,Reject,3000000,128,128.2051282051282,4000,4000,owner_provided_2026-11-08,owner_provided_2026-11-08,owner_provided_2026-11-08,False,
+KOL_11,Agency A,Tiktok,video,Reject,20000000,855,854.7008547008547,4000,4000,owner_provided_2026-11-08,original,owner_provided_2026-11-08,False,
+KOL_12,Agency A,Tiktok,video,Reject,7500000,321,320.5128205128205,4000,4000,owner_provided_2026-11-08,original,owner_provided_2026-11-08,False,
+KOL_13,Freelance,Tiktok,video,Confirmed,12000000,513,512.8205128205128,4000,4000,owner_provided_2026-11-08,original,original,False,
+KOL_14,Freelance,Tiktok,video,Confirmed,12000000,513,512.8205128205128,4000,4000,owner_provided_2026-11-08,original,original,False,
+KOL_15,Agency B,Tiktok,video,Confirmed,4100000,175,175.2136752136752,4000,4000,owner_provided_2026-11-08,original,original,False,
+KOL_16,Agency B,Tiktok,video,Confirmed,4100000,175,175.2136752136752,4000,4000,owner_provided_2026-11-08,original,original,False,
+KOL_17,Agency B,Tiktok,video,Confirmed,4100000,175,175.2136752136752,4000,4000,owner_provided_2026-11-08,original,original,False,
+KOL_18,Agency B,Tiktok,video,Confirmed,4100000,175,175.2136752136752,4000,4000,owner_provided_2026-11-08,original,original,False,
+KOL_19,Agency B,Tiktok,video,Confirmed,4100000,175,175.2136752136752,4000,4000,owner_provided_2026-11-08,original,original,False,
+KOL_20,Agency B,Tiktok,video,Confirmed,4100000,175,175.2136752136752,4000,4000,owner_provided_2026-11-08,original,original,False,
+KOL_21,Agency B,Tiktok,video,Confirmed,4100000,175,175.2136752136752,4000,4000,owner_provided_2026-11-08,original,original,False,
+KOL_22,Agency B,Tiktok,video,Confirmed,4100000,175,175.2136752136752,4000,4000,owner_provided_2026-11-08,original,original,False,

@@ -1,0 +1,11 @@
+metric,value,unit,note
+Partnerships,22,count,"14 confirmed, 8 declined"
+Booked spend,5900,USD,"138,300,000 VND / 23,400, rounded to nearest $100; 14 of 14 confirmed quotes"
+Rejected quote value,8200,USD,"191,500,000 VND / 23,400, rounded to nearest $100; 8 of 8 declined rows"
+Event budget total,4701,USD,Sum of published line items
+Event actual total,4189,USD,Sum of published line items
+Event variance under budget,512,USD,"$4,701 − $4,189"
+B2C leads total,230,count,100 + 30 + 100
+B2B connections total,150,count,80 + 20 + 50
+Cost per B2C lead (total),18.21,USD,"$4,189 / 230"
+Cost per B2B connection (total),27.93,USD,"$4,189 / 150"
